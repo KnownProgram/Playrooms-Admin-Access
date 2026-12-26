@@ -1,0 +1,68 @@
+PLAYROOMS TRAINER     /     2.6.8
+Windows 10 or 11, 64-bit     |     Steam edition
+
+GET STARTED
+
+1. Install Playrooms in Steam. Close the game completely.
+2. Right-click the trainer ZIP and choose Extract All. Keep the Setup
+   folder beside Install.cmd. Do not extract into the game folder.
+3. Double-click Install.cmd and wait for the green Ready message.
+4. Start Playrooms through Steam. Allow extra time on first launch for
+   BepInEx to prepare the game. Load your save and press Insert.
+
+On a laptop, Insert may share a key with another function. Try Fn + Insert
+if needed. You can also click the runner on the in-game computer desktop.
+
+INSERT    Open or close the trainer
+F1        Collect and deliver balls
+F4        Stop automation and reset trainer effects
+F11       Open the blackout controls
+
+The game continues while menus are open. Back up your save before using
+the trainer. Money, deposits and room resets can persist after uninstall.
+See Trainer Guide.txt for features and controls.
+
+WHAT SETUP DOES
+
+No compiling or .NET SDK needed. Setup uses Windows PowerShell and the
+included trainer DLL. It searches Steam libraries and asks for a path only
+when it cannot identify a single installation. A fresh setup needs internet
+for BepInEx and potentially its first launch. Existing compatible-looking
+BepInEx IL2CPP installations are kept. Their versions may affect results.
+
+The trainer goes into BepInEx\plugins. An existing trainer is backed up
+beside it. This package contains no personal settings, saves, extra skills,
+custom maps or separate time plugin. Setup does not edit your save files.
+This is an unofficial mod. Compatibility may change with game updates.
+
+IF SETUP NEEDS HELP
+
+Game folder prompt
+In Steam, right-click Playrooms, then Manage > Browse local files.
+Copy the address bar path for the folder containing Playrooms.exe,
+paste it into setup and press Enter.
+
+Download failed
+Open https://builds.bepinex.dev/projects/bepinex_be
+Find build 794 and download the Windows x64 Unity IL2CPP ZIP named
+BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.794+54792c7.zip
+Keep it zipped beside Install.cmd and rerun Install.cmd. Use only the
+official download. Do not use the Mono, Linux or x86 build.
+
+Loader conflict or incomplete installation
+Setup stops before overwriting another loader. Check the item named in
+the message. Keep existing mods backed up. Ask the person who sent this
+package for help before replacing any loader files.
+
+Game starts but Insert does nothing
+Open BepInEx\LogOutput.log in the game folder. Search for "Trainer 2.6.8
+ready" and "Error". If asking for help, include the matching lines and
+the setup message. If no log appears, check the game folder choice.
+If Windows blocks a file, check its source before proceeding.
+
+REMOVE THE TRAINER
+
+Close the game. Run Uninstall.cmd from this extracted folder. It disables
+this trainer or restores the earlier trainer if setup backed one up.
+It leaves the shared BepInEx installation, other mods, settings and saves
+in place. It will not remove a different trainer version installed later.

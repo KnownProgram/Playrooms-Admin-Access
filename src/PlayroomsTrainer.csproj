@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<Version>2.6.8</Version>
+<TargetFramework>net6.0</TargetFramework>
+<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+<GameRoot Condition="'$(GameRoot)'==''">C:\Steam\steamapps\common\Playrooms</GameRoot>
+</PropertyGroup>
+<ItemGroup>
+<Compile Include="Class1.cs" />
+<Compile Include="Desktop.cs" />
+<Compile Include="Shortcut.cs" />
+<Compile Include="RunnerIcon.cs" />
+<EmbeddedResource Include="Runner.rgba" LogicalName="Trainer.Runner" />
+<Reference Include="UnityEngine.UI"><HintPath>$(GameRoot)\BepInEx\interop\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.UIModule"><HintPath>$(GameRoot)\BepInEx\interop\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+<Compile Include="Typeface.cs" />
+<Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameRoot)\BepInEx\interop\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+<Compile Include="Extras.cs" />
+<Compile Include="Tools.cs" />
+<Compile Include="World.cs" />
+<Compile Include="RoomHelpers.cs" />
+<Reference Include="UnityEngine.PhysicsModule"><HintPath>$(GameRoot)\BepInEx\interop\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="0Harmony"><HintPath>$(GameRoot)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="BepInEx.Core"><HintPath>$(GameRoot)\BepInEx\core\BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(GameRoot)\BepInEx\core\BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Il2CppInterop.Runtime"><HintPath>$(GameRoot)\BepInEx\core\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Assembly-CSharp"><HintPath>$(GameRoot)\BepInEx\interop\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Il2Cppmscorlib"><HintPath>$(GameRoot)\BepInEx\interop\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.CoreModule"><HintPath>$(GameRoot)\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Unity.InputSystem"><HintPath>$(GameRoot)\BepInEx\interop\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.IMGUIModule"><HintPath>$(GameRoot)\BepInEx\interop\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+</ItemGroup></Project>

@@ -1,0 +1,279 @@
+PLAYROOMS TRAINER                                          VERSION 2.6.8
+
+DESKTOP SHORTCUT
+Insert opens the trainer anywhere. If you remapped Menu, use that key.
+On the first visit, look near the bottom center for trainer.exe.
+Drag the runner with the left mouse button and release on a free desktop
+cell. The shortcut uses the game's desktop grid and layout storage.
+Close the computer, save normally, and reopen the same slot to check it.
+Click the runner once. Close with X or your menu key before leaving the desk.
+Settings > Desktop icon turns the shortcut on or off. It starts on.
+This adds a runtime shortcut only. It does not install a Windows program.
+If the icon is missing, check BepInEx/LogOutput.log for Shortcut | entries.
+F11 opens the blackout window. F1 still starts collection.
+
+FONT   /   Both windows
+The trainer looks for the Skills window typeface, then tries a Windows
+monospace font. Open Skills once if necessary, then return to the trainer
+and allow six seconds. A TextMeshPro atlas alone cannot supply an IMGUI font.
+Settings > Font cycles 22, 24, Original, 13, 16, 18, 20. Saves automatically.
+The old default 13 moves to 22 on first launch. Choose 13 again for
+compact windows. Long labels shrink to fit. Open windows fit the screen.
+Original uses the previous label rendering. Check LogOutput.log for HUD font.
+No font files are distributed or installed.
+
+CLASSIC DESKTOP   /   Windows 95 styling
+For solid surfaces use Settings > Panel opacity 100%. The previous 95%
+default becomes 100%. Check LogOutput.log for HUD | Surface ready and
+HUD | Text ready. Failed routes are skipped in the current session.
+The skin is drawn locally and does not replace game textures.
+Insert opens trainer.exe. F11 opens blackout.exe. Switching windows keeps
+the camera lock. Close with X or the same shortcut to resume looking.
+The lock targets player look input only. The game, enemies and timers
+continue. Minimize keeps the lock. F11 assignments move to F12.
+Force blackout starts night immediately. Opening F11 alone is safe.
+Game Speed and Room Reset are separate pages in the left column.
+
+First check
+Open Insert and move the mouse. Switch to F11 and move it again. Close
+with F11 and verify normal look resumes. No reset or blackout is needed.
+If basic controls appear, search LogOutput.log for Classic drawing or
+View lock and send the matching lines. The basic layout is a fallback.
+
+01    GETTING STARTED
+========================================================================
+
+Collect available balls in the current room and deliver them to the pits.
+The trainer uses the game's delivery system for rewards and progress.
+
+    INSERT    Open or close the menu
+    F1        Start delivery in the current room
+    F4        Stop automation, reset player and dismiss trainer guests
+
+Close the menu whenever you like. Delivery continues until you press F4,
+leave the room, finish the run or encounter a delivery problem.
+
+02    COLLECT BALLS
+------------------------------------------------------------------------
+
+    1. Open Collect and select a target speed.
+    2. Press F1 or click Start once. Stay in the room while it runs.
+    3. Check the progress bar, delivery rate and estimated time remaining.
+    4. Let the game save normally before you quit.
+
+Physical balls have a game object in the room. Dormant balls exist as
+stored positions. The trainer handles both types and skips hidden spots
+and pooled objects. A room can still have balls left when no eligible
+spots are available.
+
+Auto on entry
+    Enable this option to start in the next unfinished room you enter.
+    Press F1 to start in the room you are already in. Changing rooms
+    during delivery stops the run and turns automation off. Auto starts
+    off each time you launch the game.
+
+
+03    CHRISTMAS MALL
+------------------------------------------------------------------------
+
+Open Collect with Insert while inside Christmas Mall. The [X] marks
+the selected mode. Press F4 to stop a run before changing modes.
+
+Section names
+    The menu, compact display and completion notices use the title
+    supplied by the game. If a title is missing, the trainer formats
+    the section ID. For example, Mall_FoodCourt becomes Food Court.
+
+Current section   |   Default
+    Collect only in the unlocked section where you are standing. Turn
+    Auto on entry on if you want to collect as you enter later sections.
+    Press F1 for the current section. Leaving it stops work there.
+
+Whole mall        |   Manual start
+    Select Whole mall, then press F1 or click Start once. The trainer
+    targets all open sections of the current stage. Stay inside the mall.
+    You can move between sections during a run. F4 stops the run.
+
+Switching modes turns off Auto on entry. The trainer returns to Current
+section when you exit the event run or restart the game. The Collect bar
+follows your selection. Rooms always shows the combined open mall total.
+Locked sections, hidden spots and loose candy outside room spots are
+excluded. The trainer does not unlock stages or reset the event.
+
+04    CONTROLS AND SPEED
+------------------------------------------------------------------------
+
+Default key    Action
+-----------    ---------------------------------------------------------
+Insert         Open or close the trainer menu
+F1             Start bulk delivery
+F3             Show room progress and write it to the log
+F4             Stop automation, reset player and dismiss trainer guests
+F5 or F7       Write room and ball diagnostics to the log
+F9             Deliver one physical ball while idle
+F10            Deliver one dormant ball while idle
+
+In Settings, click Menu, Start or Info to cycle through available keys.
+F4 always stops the trainer. The minus and plus buttons collapse and
+expand the panel. X closes it.
+
+Speed presets in balls per second
+
+    250        500        1,000        2,000        3,500        5,000
+
+Use the adjustment buttons to change the target by 10 or 100. The range
+is 10 to 5,000 balls per second. Actual speed varies by room and hardware.
+
+    For smoother play      Start at 1,000 with Adaptive on.
+    For maximum speed      Select 5,000 with Adaptive off.
+    If frames drop         Turn Adaptive on or lower the target.
+
+Adaptive mode limits work per frame. Both modes carry fractional delivery
+credit forward, so a late frame does not discard the entire interval.
+
+
+05    STATISTICS AND SETTINGS
+------------------------------------------------------------------------
+
+Collect       Start or stop delivery, adjust speed and enable automation.
+Rooms         Check each loaded room and the combined completion figure.
+              Only loaded rooms with a positive total contribute.
+Stats         Review session and lifetime deliveries, clearances,
+              physical and dormant counts, failures, rates and active time.
+Settings      Move the panel, adjust opacity, change shortcuts and toggle
+              the compact display or completion sound.
+
+Player        Toggle stamina and pickup capacity. Set movement speed.
+Economy       Choose an amount in euros for a single grant or timer.
+
+Tools         Call guest gingerbread helpers or clear active cooldowns.
+
+Game speed                    Game Speed
+Room and pit reset            Room Reset
+    Choose 1x, 1.25x, 1.5x, 2x, 3x or 4x. Start with 1.5x. This changes
+    Unity game time. Timers, physics, movement and timed payments may
+    run faster. Some game systems use real time. Bulk collection retains
+    its real-time pacing. Select 1x or press F4 to return to normal.
+    For best results, avoid combining high movement and game speeds.
+
+    EXPERIMENTAL RESET    Test on a copy of your save first.
+    This resets the ball layout and collected counts in the main game's
+    registered rooms and empties their pits. It skips rooms without balls
+    or pits. It does not target the Christmas event, purchases, currency,
+    door unlocks, quest flags or achievements. It does not start a new
+    profile. Effects on game-managed milestones have not been verified.
+
+    1. Make an independent save backup. The installer backs up only the
+       trainer DLL. Game autosaves can make changes permanent.
+    2. Empty hands and vacuum tank. Stop all deliveries, press F4 and wait
+       for deposits to finish. Stand clear of any pit or ball pile.
+    3. Open Room Reset > Preview reset. Check the
+       number of rooms and pits. The preview alone makes no room changes.
+    4. Click Confirm room reset within 20 seconds if the scope is correct.
+       Closing the menu cancels the preview. Large maps can briefly stall.
+    5. Check pit levels, room progress and the upgrade screen. The trainer
+       compares skill levels before and after. If a check fails it tries to
+       restore the room snapshots. It cannot repair changed skill data.
+
+    Preview undo > Confirm undo restores the prior room and pit snapshot
+    while the same save is loaded and skills are unchanged. It replaces
+    any room progress made since reset. It does not rewind money or stats.
+    Only the latest snapshot is kept. Reloading or quitting can discard it.
+    If the result is wrong, use your independent save backup.
+
+Gingerbread helpers
+    Open Tools and select 1 to 100 helpers. Start with 5 and click Call
+    gingerbread. Dismiss guests or F4 clears them. Leaving the current
+    room also ends the call. Large groups may reduce frame rate.
+
+    Main game (experimental)
+    The trainer creates its own helpers using loaded gingerbread visuals
+    when available or a cookie model built from shapes. They follow you,
+    seek balls within 12 game units and use normal pit delivery methods.
+    Helpers move directly toward targets and may pass through obstacles.
+    They stay until dismissed or until you leave the room. They do not
+    unlock any Christmas event progress. The Tools count is separate
+    from your bulk collection statistics. Empty rooms have no work.
+
+    Christmas Mall
+    The game handles guest calls and their duration. The chosen number
+    is a minimum request. The game decides the actual number of figures.
+
+Reset cooldowns now
+    Click once to clear supported timers that are currently running for
+    hand pickup, scanner pulse, climbing, sliding and gingerbread calls.
+    Tools lists the timers it changed. Locked abilities stay locked.
+    This does not finish active animations or reset the payment timer.
+    Normal cooldowns apply again after the next use.
+
+Player controls
+    Infinite stamina refills the stamina resource to its current maximum.
+    Ignore pickup limit requests a capacity of 1,000,000 for your hands
+    and hand vacuum. The Player tab shows hand and tank counts separately.
+    The trainer does not change robot, stationary vacuum or pit capacities.
+    Deposit extra balls before disabling the option, resetting or saving.
+    Changing the limit does not deposit any balls.
+
+    Walk and sprint multipliers range from 0.5x to 5x. Choose a preset
+    or use the 0.1x buttons. Normal restores 1x. These controls affect
+    movement only. Ball delivery speed is still set under Collect.
+
+    Reset player controls clears these three effects. F4 also stops bulk
+    delivery, room automation and payments. Neither action reverses money
+    already received, refilled stamina or changes saved by the game.
+
+Economy controls
+    Use the amount buttons to choose EUR 1 to 100,000 per payment.
+    Give once requests one payment immediately. Start timer waits one
+    interval before paying. Choose 1 to 3,600 seconds using the presets
+    and adjustment buttons. The default is EUR 10 every 60 seconds.
+    No timer starts automatically. Stop payments before editing values.
+
+    The timer uses game time. Closing the panel leaves it running.
+    Leaving the room, losing the ledger or an unexpected balance change
+    can stop the timer. No missed payments are queued. The game handles
+    payments through its GiveMoney action. Seasonal credit is unverified.
+
+    The trainer checks for a balance increase after each request. Other
+    transactions can interfere. Inspect the game balance before retrying.
+    All new controls reset at launch. Existing trainer preferences remain.
+
+Money statistics
+    The trainer samples the game's ledger once a second. Earnings and
+    spending include all sources. A reload or day change can cause missed
+    entries. Raw units are the default. Check the game balance before
+    choosing the optional divide-by-100 display.
+
+Saving preferences
+    Close the menu or click Save settings. The configuration file is in
+    the game folder under BepInEx\config\PlayroomsTrainer-v2.json.
+
+Resetting statistics
+    Stop delivery, open Stats and click Reset session statistics.
+    Lifetime deliveries remain across saves. To reset all preferences
+    and lifetime counts, close the game and rename the configuration file
+    with a .bak extension. Keep it if you want to restore those values.
+
+
+06    TROUBLESHOOTING
+------------------------------------------------------------------------
+
+Insert does nothing
+    Check whether you reassigned the menu key. Look for Playrooms Trainer
+    2.6.8 in the log. If needed, reset preferences as shown in section 05.
+
+No room or ball service is available
+    Walk near visible balls in a playable area. In the mall, enter an
+    unlocked section. Wait for the room to load, then press F1 again.
+
+Delivery stops early or the counter looks wrong
+    Press F4. Check the pit and room count before restarting. Press F5
+    while idle to log the remaining ball types and mall section details.
+    Scanning a large room may briefly pause the game.
+
+Where to find the log
+    Open BepInEx\LogOutput.log in the game folder. Search for Playrooms
+    Trainer, Pacing or Mall. Include the latest matching lines and any
+    error messages when reporting a problem.
+
+
